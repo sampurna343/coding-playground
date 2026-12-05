@@ -12,9 +12,9 @@ public abstract class Logger {
     public void log(int level, String message) {
         if (level <= this.level) {
             print(message);
-            if (nextLogger != null) {
-                nextLogger.log(level, message);
-            }
+        }
+        if (nextLogger != null) {
+            nextLogger.log(level, message);
         }
     }
 
