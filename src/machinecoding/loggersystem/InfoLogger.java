@@ -1,8 +1,10 @@
 package machinecoding.loggersystem;
 
 public class InfoLogger extends Logger {
-    public InfoLogger(Logger nextLogger, int level) {
-        super(nextLogger, level);
+    public static final int INFO = 1;
+
+    public InfoLogger(Logger nextLogger) {
+        super(nextLogger, INFO);
     }
 
     @Override

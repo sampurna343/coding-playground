@@ -1,8 +1,10 @@
 package machinecoding.loggersystem;
 
 public class DebugLogger extends Logger {
-    public DebugLogger(Logger nextLogger, int level) {
-        super(nextLogger, level);
+    public static final int DEBUG = 2;
+
+    public DebugLogger(Logger nextLogger) {
+        super(nextLogger, DEBUG);
     }
 
     @Override

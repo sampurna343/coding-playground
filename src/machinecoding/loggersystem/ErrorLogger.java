@@ -1,8 +1,10 @@
 package machinecoding.loggersystem;
 
 public class ErrorLogger extends Logger {
-    public ErrorLogger(Logger nextLogger, int level) {
-        super(nextLogger, level);
+    public static final int ERROR = 3;
+
+    public ErrorLogger(Logger nextLogger) {
+        super(nextLogger, ERROR);
     }
 
     @Override

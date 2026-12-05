@@ -2,14 +2,14 @@ package machinecoding.loggersystem;
 
 public class Main {
     public static void main(String[] args) {
-        Logger errorLogger = new ErrorLogger(null, Logger.ERROR);
-        Logger debugLogger = new DebugLogger(errorLogger, Logger.DEBUG);
-        Logger infoLogger = new InfoLogger(debugLogger, Logger.INFO);
+        Logger infoLogger = new InfoLogger(null);
+        Logger debugLogger = new DebugLogger(infoLogger);
+        Logger errorLogger = new ErrorLogger(debugLogger);
 
-        Logger logger = infoLogger;
+        Logger logger = errorLogger;
 
-        logger.log(Logger.DEBUG,"ok");
-        logger.log(Logger.ERROR,"ok");
-        logger.log(Logger.INFO,"ok");
+        //logger.log(DebugLogger.DEBUG,"OK");
+        //logger.log(ErrorLogger.ERROR,"OK");
+        logger.log(InfoLogger.INFO,"OK");
     }
 }

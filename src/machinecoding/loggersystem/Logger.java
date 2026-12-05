@@ -2,11 +2,6 @@ package machinecoding.loggersystem;
 
 public abstract class Logger {
     Logger nextLogger;
-
-    public static final int INFO = 1;
-    public static final int DEBUG = 2;
-    public static final int ERROR = 3;
-
     int level;
 
     public Logger(Logger nextLogger, int level) {
@@ -15,11 +10,12 @@ public abstract class Logger {
     }
 
     public void log(int level, String message) {
-        if (level == this.level) {
+        if (level <= this.level) {
             print(message);
-            return;
+            if (nextLogger != null) {
+                nextLogger.log(level, message);
+            }
         }
-        nextLogger.log(level, message);
     }
 
     public abstract void print(String message);
