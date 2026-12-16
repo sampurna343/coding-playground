@@ -2,7 +2,7 @@ package machinecoding.atm.entities;
 
 import machinecoding.atm.enums.Operations;
 import machinecoding.atm.state.AtmState;
-import machinecoding.atm.state.IdleState;
+import machinecoding.atm.state.InsertCardState;
 
 public class AtmMachine {
     private AtmState atmState;
@@ -10,7 +10,7 @@ public class AtmMachine {
 
     public AtmMachine(int atmFund) {
         this.atmFund = atmFund;
-        this.atmState = new IdleState();
+        this.atmState = new InsertCardState();
     }
 
     public int getAtmFund() {
@@ -45,7 +45,7 @@ public class AtmMachine {
         atmState.checkBalance(this);
     }
 
-    public void cancel() {
+    public void exit() {
         atmState.cancel(this);
     }
 

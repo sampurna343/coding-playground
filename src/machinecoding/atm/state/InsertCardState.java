@@ -2,9 +2,9 @@ package machinecoding.atm.state;
 
 import machinecoding.atm.entities.AtmMachine;
 
-public class IdleState extends AtmState{
+public class InsertCardState extends AtmState{
 
-    public IdleState() {
+    public InsertCardState() {
         System.out.println("Insert your card");
     }
 

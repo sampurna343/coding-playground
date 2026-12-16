@@ -13,7 +13,7 @@ public class SelectOperationState extends AtmState {
     public void selectOperation(AtmMachine atmMachine, Operations operation) {
         switch (operation) {
             case CHECKBALANCE -> atmMachine.setAtmState(new CheckBalanceState());
-            case EXIT -> atmMachine.setAtmState(new ExitState());
+            case CANCEL -> atmMachine.setAtmState(new CancelState());
             case WITHDRAWCASH -> atmMachine.setAtmState(new WithdrawCashState());
         };
     }

@@ -13,6 +13,6 @@ public class Main {
         atm.checkBalance();
         atm.selectOperation(Operations.WITHDRAWCASH);
         atm.withdrawCash(1000);
-        atm.selectOperation(Operations.EXIT);
+        atm.selectOperation(Operations.CANCEL);
     }
 }
