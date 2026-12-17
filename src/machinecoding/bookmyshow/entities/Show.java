@@ -15,7 +15,7 @@ public class Show {
     Map<String, SeatStatus> seatStatusMap;//String is seatNumber
     Map<String, ReentrantLock> locks;
 
-    public boolean blockSeats(List<String> selectedSeatNumbers) throws InterruptedException {
+    public boolean bookSeats(List<String> selectedSeatNumbers) throws InterruptedException {
 
         try {
             for (String selectedSeatNumber : selectedSeatNumbers) {
@@ -39,7 +39,8 @@ public class Show {
         } finally {
             for (String selectedSeatNumber : selectedSeatNumbers) {
                 ReentrantLock lock = locks.get(selectedSeatNumber);
-                lock.unlock();
+                if(lock.isLocked())
+                    lock.unlock();
             }
         }
     }
