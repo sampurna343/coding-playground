@@ -8,6 +8,7 @@ public enum VehicleType {
     INTERCITY(1.4);
 
     final double priceMultiplier;
+
     VehicleType(double priceMultiplier) {
         this.priceMultiplier = priceMultiplier;
     }
